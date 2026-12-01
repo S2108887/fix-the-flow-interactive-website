@@ -1,0 +1,51 @@
+@layer stylegids {
+
+    /*
+    MARK: remedie 
+    */
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+
+    img {
+        display: block;
+        max-width: 100%;
+    }
+
+    button,
+    input {
+        font: inherit;
+    }
+
+    html {
+        /*Gulden snede*/
+        --phi: calc((1 + sqrt(5))/2);
+        
+        --standaard-tekst-grootte: calc(1.1rem*(1 + 0.3*progress(100svw, 500px, 1000px)));
+
+        --tekst-grootte-groter: calc(var(--phi)*var(--standaard-tekst-grootte));
+        --tekst-grootte-grootst: calc(var(--phi)*var(--tekst-grootte-groter));
+
+        --afstand-normaal: 1rem;
+        --afstand-klein: calc(var(--afstand-normaal)/var(--phi));
+        --afstand-groot: calc(var(--afstand-normaal)*var(--phi));
+
+    }
+
+    body {
+        font-size: var(--standaard-tekst-grootte);
+        padding: var(--afstand-normaal);
+        margin: 0;
+    }
+
+    .grote-titel {
+        font-size: var(--tekst-grootte-grootst);
+    }
+
+    .sectie-titel {
+        font-size: calc(var(--phi)*var(--standaard-tekst-grootte));
+    }
+
+}
