@@ -20,23 +20,97 @@
     }
 
     html {
-        /*Gulden snede*/
-        --phi: calc((1 + sqrt(5))/2);
-        
-        --standaard-tekst-grootte: calc(1.1rem*(1 + 0.3*progress(100svw, 500px, 1000px)));
+        /*Gulden snede: (1 + sqrt(5))/2*/
+        --phi: 1.618034;
 
+        /*Tekst-groottes*/
+        --standaard-tekst-grootte: calc(1.1rem*(1 + 0.3*progress(100svw, 500px, 1000px)));
         --tekst-grootte-groter: calc(var(--phi)*var(--standaard-tekst-grootte));
         --tekst-grootte-grootst: calc(var(--phi)*var(--tekst-grootte-groter));
 
-        --afstand-normaal: 1rem;
-        --afstand-klein: calc(var(--afstand-normaal)/var(--phi));
-        --afstand-groot: calc(var(--afstand-normaal)*var(--phi));
 
+        --afstand-2: 1rem;
+        --afstand-1: calc(var(--afstand-2)/var(--phi));
+        --afstand-3: calc(var(--afstand-2)*var(--phi));
+        --afstand-4: calc(var(--afstand-3)*var(--phi));
+        --afstand-5: calc(var(--afstand-4)*var(--phi));
+        --afstand-6: calc(var(--afstand-5)*var(--phi));
+
+        /*Kleuren*/
+        --lichtheid-lichtst: 90%;
+        --lichtheid-licht: 70%;
+        --lichtheid-neutraal: 50%;
+        --lichtheid-donker: 30%;
+        --lichtheid-donkerst: 15%;
+
+        --kleur-palet-1: #6B6254;
+        --kleur-palet-2: #496E48;
+        --kleur-palet-3: #506485;
+        --kleur-palet-4: #A43A3F;
+
+    }
+
+    /*Kleurvoorbeeld*/
+
+    ul.kleurvoorbeeld {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--afstand-3);
+
+        li {
+
+            display: grid;
+            place-items: center;
+
+            &::after {
+                background-color: oklch(from var(--_kleur) var(--_lichtheid) c h);
+                width: var(--afstand-4);
+                height: var(--afstand-5);
+                content: "";
+            }
+
+        }
+
+        li:nth-child(1) {
+            --_lichtheid: var(--lichtheid-lichtst);
+        }
+
+        li:nth-child(2) {
+            --_lichtheid: var(--lichtheid-licht);
+        }
+
+        li:nth-child(3) {
+            --_lichtheid: var(--lichtheid-neutraal);
+        }
+
+        li:nth-child(4) {
+            --_lichtheid: var(--lichtheid-donker);
+        }
+
+        li:nth-child(5) {
+            --_lichtheid: var(--lichtheid-donkerst);
+        }
+
+        &.palet1 {
+            --_kleur: var(--kleur-palet-1);
+        }
+
+        &.palet2 {
+            --_kleur: var(--kleur-palet-2);
+        }
+
+        &.palet3 {
+            --_kleur: var(--kleur-palet-3);
+        }
+
+        &.palet4 {
+            --_kleur: var(--kleur-palet-4);
+        }
     }
 
     body {
         font-size: var(--standaard-tekst-grootte);
-        padding: var(--afstand-normaal);
+        padding: var(--afstand-2);
         margin: 0;
     }
 
