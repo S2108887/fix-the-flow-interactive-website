@@ -7,6 +7,10 @@
     *::before,
     *::after {
         box-sizing: border-box;
+        /*Alle margins en paddings stel ik in op 0, want ik wil mijn gulden-snede-verhoudingen gebruiken
+        en niet de standaard-browser-afstanden.*/
+        margin: 0;
+        padding: 0;
     }
 
     img {
@@ -23,13 +27,16 @@
         /*Gulden snede: (1 + sqrt(5))/2*/
         --phi: 1.618034;
 
+        /*Tekst-groottes en afstanden worden tot 30% groter.*/
+        --groeifactor: calc(1 + 0.3*progress(100svw, 500px, 1000px));
+
         /*Tekst-groottes*/
-        --standaard-tekst-grootte: calc(1.1rem*(1 + 0.3*progress(100svw, 500px, 1000px)));
+        --standaard-tekst-grootte: calc(1.1rem*var(--groeifactor));
         --tekst-grootte-groter: calc(var(--phi)*var(--standaard-tekst-grootte));
         --tekst-grootte-grootst: calc(var(--phi)*var(--tekst-grootte-groter));
 
 
-        --afstand-2: 1rem;
+        --afstand-2: calc(1rem*var(--groeifactor));
         --afstand-1: calc(var(--afstand-2)/var(--phi));
         --afstand-3: calc(var(--afstand-2)*var(--phi));
         --afstand-4: calc(var(--afstand-3)*var(--phi));
@@ -47,6 +54,30 @@
         --kleur-palet-2: #496E48;
         --kleur-palet-3: #506485;
         --kleur-palet-4: #A43A3F;
+
+        --kleur-palet-1-lichtst: oklch(from var(--kleur-palet-1) var(--lichtheid-lichtst) c h);
+        --kleur-palet-1-licht: oklch(from var(--kleur-palet-1) var(--lichtheid-licht) c h);
+        --kleur-palet-1-neutraal: oklch(from var(--kleur-palet-1) var(--lichtheid-neutraal) c h);
+        --kleur-palet-1-donker: oklch(from var(--kleur-palet-1) var(--lichtheid-donker) c h);
+        --kleur-palet-1-donkerst: oklch(from var(--kleur-palet-1) var(--lichtheid-donkerst) c h);
+
+        --kleur-palet-2-lichtst: oklch(from var(--kleur-palet-2) var(--lichtheid-lichtst) c h);
+        --kleur-palet-2-licht: oklch(from var(--kleur-palet-2) var(--lichtheid-licht) c h);
+        --kleur-palet-2-neutraal: oklch(from var(--kleur-palet-2) var(--lichtheid-neutraal) c h);
+        --kleur-palet-2-donker: oklch(from var(--kleur-palet-2) var(--lichtheid-donker) c h);
+        --kleur-palet-2-donkerst: oklch(from var(--kleur-palet-2) var(--lichtheid-donkerst) c h);
+
+        --kleur-palet-3-lichtst: oklch(from var(--kleur-palet-3) var(--lichtheid-lichtst) c h);
+        --kleur-palet-3-licht: oklch(from var(--kleur-palet-3) var(--lichtheid-licht) c h);
+        --kleur-palet-3-neutraal: oklch(from var(--kleur-palet-3) var(--lichtheid-neutraal) c h);
+        --kleur-palet-3-donker: oklch(from var(--kleur-palet-3) var(--lichtheid-donker) c h);
+        --kleur-palet-3-donkerst: oklch(from var(--kleur-palet-3) var(--lichtheid-donkerst) c h);
+
+        --kleur-palet-4-lichtst: oklch(from var(--kleur-palet-4) var(--lichtheid-lichtst) c h);
+        --kleur-palet-4-licht: oklch(from var(--kleur-palet-4) var(--lichtheid-licht) c h);
+        --kleur-palet-4-neutraal: oklch(from var(--kleur-palet-4) var(--lichtheid-neutraal) c h);
+        --kleur-palet-4-donker: oklch(from var(--kleur-palet-4) var(--lichtheid-donker) c h);
+        --kleur-palet-4-donkerst: oklch(from var(--kleur-palet-4) var(--lichtheid-donkerst) c h);
 
     }
 
@@ -116,10 +147,12 @@
 
     .grote-titel {
         font-size: var(--tekst-grootte-grootst);
+        margin-bottom: var(--afstand-3);
     }
 
     .sectie-titel {
         font-size: calc(var(--phi)*var(--standaard-tekst-grootte));
+        margin-bottom: var(--afstand-2);
     }
 
 }
