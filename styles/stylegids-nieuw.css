@@ -1,5 +1,51 @@
 @layer stylegids {
 
+    @font-face {
+        font-family: "Montserrat";
+        font-weight: 100 1000;
+        font-style: normal;
+        font-display: fallback;
+
+        /*Er zijn woff2-versies gemaakt, maar het resultaat was nog niet goed.*/
+        src:
+            url("https://s2108887.github.io/look-and-feel-styleguide/assets/fonts/Montserrat.woff2") format("woff2"),
+            url("https://s2108887.github.io/look-and-feel-styleguide/assets/fonts/Montserrat.ttf") format("truetype");
+    }
+
+    @font-face {
+        font-family: "Montserrat";
+        font-weight: 100 1000;
+        font-style: italic;
+        font-display: fallback;
+
+        src:
+            /*Er zijn woff2-versies gemaakt, maar het resultaat was nog niet goed.*/
+            url("https://s2108887.github.io/look-and-feel-styleguide/assets/fonts/Montserrat-Italic.woff2") format("woff2"),
+            url("https://s2108887.github.io/look-and-feel-styleguide/assets/fonts/Montserrat-Italic.ttf") format("truetype");
+    }
+
+    @font-face {
+        font-family: "Cherry Swash";
+        font-weight: normal;
+        font-style: normal;
+        font-display: fallback;
+
+        src:
+            url("https://s2108887.github.io/look-and-feel-styleguide/assets/fonts/CherrySwash-Regular.woff2") format("woff2"),
+            url("https://s2108887.github.io/look-and-feel-styleguide/assets/fonts/CherrySwash-Regular.ttf") format("truetype");
+    }
+
+    @font-face {
+        font-family: "Cherry Swash";
+        font-weight: bold;
+        font-style: normal;
+        font-display: fallback;
+
+        src:
+            url("https://s2108887.github.io/look-and-feel-styleguide/assets/fonts/CherrySwash-Bold.woff2") format("woff2"),
+            url("https://s2108887.github.io/look-and-feel-styleguide/assets/fonts/CherrySwash-Bold.ttf") format("truetype");
+    }
+
     /*
     MARK: remedie 
     */
@@ -23,6 +69,9 @@
         font: inherit;
     }
 
+    /*
+    MARK: custom-properties
+    */
     html {
         /*Gulden snede: (1 + sqrt(5))/2*/
         --phi: 1.618034;
@@ -35,7 +84,11 @@
         --tekst-grootte-groter: calc(var(--phi)*var(--standaard-tekst-grootte));
         --tekst-grootte-grootst: calc(var(--phi)*var(--tekst-grootte-groter));
 
+        /*Lettertypes en fallbacks*/
+        --font-cherry: "Cherry Swash", serif;
+        --font-montserrat: "Montserrat", sans-serif;
 
+        /*Afstanden*/
         --afstand-2: calc(1rem*var(--groeifactor));
         --afstand-1: calc(var(--afstand-2)/var(--phi));
         --afstand-3: calc(var(--afstand-2)*var(--phi));
@@ -79,6 +132,10 @@
         --kleur-palet-4-donker: oklch(from var(--kleur-palet-4) var(--lichtheid-donker) c h);
         --kleur-palet-4-donkerst: oklch(from var(--kleur-palet-4) var(--lichtheid-donkerst) c h);
 
+        color-scheme: light dark;
+
+        --achtergrond-kleur: light-dark(var(--kleur-palet-1-lichtst), var(--kleur-palet-2-donker));
+        --tekst-kleur: light-dark(var(--kleur-palet-2-donker), var(--kleur-palet-1-lichtst));
     }
 
     /*Kleurvoorbeeld*/
@@ -140,9 +197,17 @@
     }
 
     body {
+        font-family: var(--font-montserrat);
         font-size: var(--standaard-tekst-grootte);
         padding: var(--afstand-2);
-        margin: 0;
+
+        color: var(--tekst-kleur);
+        background-color: var(--achtergrond-kleur);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        font-family: var(--font-cherry);
+
     }
 
     .grote-titel {
