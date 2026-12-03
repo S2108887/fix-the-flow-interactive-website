@@ -264,6 +264,8 @@
 
         background-color: light-dark(var(--kleur-palet-2-lichtst), var(--kleur-palet-1-donker));
 
+        border-radius: var(--afstand-1);
+
         h3 {
             grid-row: tekst / span 1;
             grid-column: tekst / span 1;
@@ -274,16 +276,41 @@
         img {
             grid-row: plaatje / span 1;
             grid-column: plaatje / span 1;
-            padding: var(--afstand-1);
-            padding-bottom: 0;
 
-            border-bottom: var(--afstand-1) solid light-dark(var(--kleur-palet-2-neutraal), var(--kleur-palet-1-licht));
-            justify-self: stretch;
-            align-self: stretch;
+            border-radius: var(--afstand-1);
+
+            width: calc(100% - 2*var(--afstand-1) + 2px);
+            aspect-ratio: 1;
+            
+            place-self: center;
+
+
         }
 
-        button,
         a {
+            position: absolute;
+            color: transparent;
+            grid-row: plaatje / span 1;
+            grid-column: plaatje / span 1;
+            inset: 0;
+
+            border-radius: var(--afstand-1);
+            border: var(--afstand-1) solid transparent;
+            border-bottom-color: light-dark(var(--kleur-palet-2-neutraal), var(--kleur-palet-1-licht));
+
+            &:hover,
+            &:focus {
+                border-color: light-dark(var(--kleur-palet-3-donker), var(--kleur-palet-3-lichtst));
+            }
+
+            @media(prefers-reduced-motion: no-preference) {
+                transition: border-color 0.5s;
+            }
+
+            outline: none;
+        }
+
+        button {
             position: absolute;
             opacity: 0;
         }
