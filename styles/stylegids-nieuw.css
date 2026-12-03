@@ -199,7 +199,6 @@
     body {
         font-family: var(--font-montserrat);
         font-size: var(--standaard-tekst-grootte);
-        padding: var(--afstand-2);
 
         color: var(--tekst-kleur);
         background-color: var(--achtergrond-kleur);
@@ -218,6 +217,14 @@
     .sectie-titel {
         font-size: calc(var(--phi)*var(--standaard-tekst-grootte));
         margin-bottom: var(--afstand-2);
+    }
+
+    .navigatie-iconen {
+        img {
+            @media(prefers-color-scheme: dark) {
+                filter: invert() contrast(80%);
+            }
+        }
     }
 
 }
