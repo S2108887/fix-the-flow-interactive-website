@@ -75,6 +75,14 @@
     html {
         /*Gulden snede: (1 + sqrt(5))/2*/
         --phi: 1.618034;
+        --phi2: 2.618034;
+        --phi3: 4.236068;
+        --phi4: 6.854102;
+        --phi5: 11.09017;
+        --phi6: 17.94427;
+        --phi7: 29.03444;
+        --phi8: 46.97871;
+        --phi9: 76.01316;
 
         /*Tekst-groottes en afstanden worden tot 30% groter.*/
         --groeifactor: calc(1 + 0.3*progress(100svw, 500px, 1000px));
@@ -82,7 +90,7 @@
         /*Tekst-groottes*/
         --standaard-tekst-grootte: calc(1.1rem*var(--groeifactor));
         --tekst-grootte-groter: calc(var(--phi)*var(--standaard-tekst-grootte));
-        --tekst-grootte-grootst: calc(var(--phi)*var(--tekst-grootte-groter));
+        --tekst-grootte-grootst: calc(var(--phi2)*var(--standaard-tekst-grootte));
 
         /*Lettertypes en fallbacks*/
         --font-cherry: "Cherry Swash", serif;
@@ -92,9 +100,12 @@
         --afstand-2: calc(1rem*var(--groeifactor));
         --afstand-1: calc(var(--afstand-2)/var(--phi));
         --afstand-3: calc(var(--afstand-2)*var(--phi));
-        --afstand-4: calc(var(--afstand-3)*var(--phi));
-        --afstand-5: calc(var(--afstand-4)*var(--phi));
-        --afstand-6: calc(var(--afstand-5)*var(--phi));
+        --afstand-4: calc(var(--afstand-2)*var(--phi2));
+        --afstand-5: calc(var(--afstand-2)*var(--phi3));
+        --afstand-6: calc(var(--afstand-2)*var(--phi4));
+        --afstand-7: calc(var(--afstand-2)*var(--phi5));
+        --afstand-8: calc(var(--afstand-2)*var(--phi6));
+        --afstand-9: calc(var(--afstand-2)*var(--phi7));
 
         /*Kleuren*/
         --lichtheid-lichtst: 90%;
@@ -204,7 +215,12 @@
         background-color: var(--achtergrond-kleur);
     }
 
-    h1, h2, h3, h4, h5, h6 {
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
         font-family: var(--font-cherry);
 
     }
@@ -233,6 +249,43 @@
             @media(prefers-color-scheme: dark) {
                 filter: invert() contrast(80%);
             }
+        }
+    }
+
+    .plantenkaart {
+        width: var(--afstand-7);
+        height: var(--afstand-8);
+
+        display: grid;
+        position: relative;
+
+        grid-template-rows: [tekst] var(--afstand-6) [plaatje] var(--afstand-7);
+        grid-template-columns: [plaatje tekst] 1fr;
+
+        background-color: light-dark(var(--kleur-palet-2-lichtst), var(--kleur-palet-1-donker));
+
+        h3 {
+            grid-row: tekst / span 1;
+            grid-column: tekst / span 1;
+            align-self: center;
+            justify-self: center;
+        }
+
+        img {
+            grid-row: plaatje / span 1;
+            grid-column: plaatje / span 1;
+            padding: var(--afstand-1);
+            padding-bottom: 0;
+
+            border-bottom: var(--afstand-1) solid light-dark(var(--kleur-palet-2-neutraal), var(--kleur-palet-1-licht));
+            justify-self: stretch;
+            align-self: stretch;
+        }
+
+        button,
+        a {
+            position: absolute;
+            opacity: 0;
         }
     }
 
