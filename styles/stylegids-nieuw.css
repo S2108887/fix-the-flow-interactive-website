@@ -215,8 +215,17 @@
     }
 
     .sectie-titel {
-        font-size: calc(var(--phi)*var(--standaard-tekst-grootte));
+        font-size: var(--tekst-grootte-groter);
         margin-bottom: var(--afstand-2);
+    }
+
+    .kleinste-kop {
+        font-size: var(--standaard-tekst-grootte);
+    }
+
+    .detailslijst {
+        padding-left: var(--afstand-3);
+        /*Meer opmaak moet nog komen.*/
     }
 
     .navigatie-iconen {
