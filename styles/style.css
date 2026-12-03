@@ -19,6 +19,18 @@ main {
     padding: var(--afstand-2);
 }
 
+.plantensectie {
+    display: flex;
+    gap: var(--afstand-4);
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    padding: var(--afstand-4) var(--afstand-4) 0 0;
+
+    h2 {
+        flex-basis: 100%;
+    }
+}
+
 nav.hoofdnavigatie {
     grid-column: nav / span 1;
     grid-row: nav / span 1;
