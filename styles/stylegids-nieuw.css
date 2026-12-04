@@ -108,6 +108,7 @@
         --afstand-7: calc(var(--afstand-2)*var(--phi5));
         --afstand-8: calc(var(--afstand-2)*var(--phi6));
         --afstand-9: calc(var(--afstand-2)*var(--phi7));
+        --afstand-0: calc(var(--afstand-2)/var(--phi2));
 
         /*Kleuren*/
         --lichtheid-lichtst: 90%;
@@ -284,7 +285,7 @@
             width: calc(100% - 2*var(--afstand-1));
             aspect-ratio: 1;
             height: auto;
-            
+
             place-self: center;
 
 
@@ -331,16 +332,20 @@
 
             border: var(--afstand-1) solid var(--_kleur);
 
-            article.favoriet > & {
+            article.favoriet>& {
                 background-color: var(--_kleur);
             }
 
-            @media(prefers-reduced-motion: no-preference) {
-                transition: background-color 0.5s;
+            outline: var(--afstand-0) solid transparent;
+
+            &:hover,
+            &:focus {
+                outline-color: light-dark(var(--kleur-palet-3-donker), var(--kleur-palet-3-lichtst));
             }
 
-
+            @media(prefers-reduced-motion: no-preference) {
+                transition: background-color 0.5s, outline-color 0.5s;
+            }
         }
     }
-
 }
