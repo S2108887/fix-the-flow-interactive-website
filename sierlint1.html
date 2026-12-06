@@ -7,7 +7,7 @@
     <title>Sierlint 1, Bloemenveld Frankendael</title>
     <link rel="stylesheet" href="styles/stylegids-nieuw.css">
     <link rel="stylesheet" href="styles/style.css">
-    
+
     <!-- Attribute defer is niet nodig, want het heeft al type="module" en dat impliceert defer. -->
     <script src="scripts/settings.js" type="module"></script>
     <script src="scripts/garden-area.js" type="module"></script>
@@ -23,25 +23,43 @@
         <section class="plantensectie">
             <h2 class="sectie-titel">Planten</h2>
 
+            <!-- <div class="link-naar-favorieten" hidden>
+                <a href="favorieten.html">Favorieten</a>
+                <div>bla</div>
+                <div>0</div>
+            </div> -->
+
             <article class="plantenkaart" data-plant-id="1">
                 <h3 class="kleinste-kop">Echte Lavendel</h3>
                 <img src="assets/fotos/Echte_Lavendel.png" alt="">
                 <a href="#">Info over echte lavendel</a>
-                <button>Toevoegen aan favorieten</button>
+                <button>
+                    <svg viewBox="0 0 64 64" width="var(--afstand-4)" height="var(--afstand-4)">
+                        <use href="assets/iconen.svg#hart" />
+                    </svg>
+                </button>
             </article>
 
             <article class="plantenkaart" data-plant-id="2">
                 <h3 class="kleinste-kop">Sierui</h3>
                 <img src="assets/fotos/Sierui.png" alt="">
                 <a href="#">Info over sierui</a>
-                <button>Toevoegen aan favorieten</button>
+                <button>
+                    <svg viewBox="0 0 64 64" width="var(--afstand-4)" height="var(--afstand-4)">
+                        <use href="assets/iconen.svg#hart" />
+                    </svg>
+                </button>
             </article>
 
             <article class="plantenkaart" data-plant-id="3">
                 <h3 class="kleinste-kop">Teunisbloem</h3>
                 <img src="assets/fotos/Teunisbloem.png" alt="">
                 <a href="#">Info over Teunisbloem</a>
-                <button>Toevoegen aan favorieten</button>
+                <button>
+                    <svg viewBox="0 0 64 64" width="var(--afstand-4)" height="var(--afstand-4)">
+                        <use href="assets/iconen.svg#hart" />
+                    </svg>
+                </button>
             </article>
 
         </section>

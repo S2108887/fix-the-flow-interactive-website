@@ -1,9 +1,6 @@
 const STORAGE_FAVOURITE_PLANTS = "favorietePlanten"
 const favouritePlants = loadFavouritePlants()
 
-const BUTTON_TEXT_ADD = "Toevoegen aan favorieten"
-const BUTTON_TEXT_REMOVE = "Verwijderen uit favorieten"
-
 setupFavouriteButtons()
 
 function loadFavouritePlants() {
@@ -29,7 +26,6 @@ function setupFavouriteButtonForPlant(card) {
 
     if (favouritePlants[plantId]) {
         card.classList.add("favoriet")
-        button.textContent = BUTTON_TEXT_REMOVE
     }
 
     button.addEventListener("click", () => toggleFavouritePlant(plantId, button))
@@ -39,13 +35,11 @@ function toggleFavouritePlant(plantId, button) {
     if (button.parentElement.classList.toggle("favoriet")) {
         //De plant wordt een favoriet.
 
-        button.textContent = BUTTON_TEXT_REMOVE
         storeFavouritePlant(plantId)
     }
     else {
         //De plant wordt niet meer een favoriet.
 
-        button.textContent = BUTTON_TEXT_ADD
         unstoreFavouritePlant(plantId)
     }
 

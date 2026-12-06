@@ -57,7 +57,8 @@
         padding: 0;
     }
 
-    img {
+    img,
+    svg {
         display: block;
         max-width: 100%;
     }
@@ -74,6 +75,19 @@
     /*
     MARK: custom-properties
     */
+
+    @property --icoon-rand {
+        syntax: "<color>";
+        inherits: true;
+        initial-value: #000;
+    }
+
+    @property --icoon-vulling {
+        syntax: "<color>";
+        inherits: true;
+        initial-value: transparent;
+    }
+
     html {
         /*Gulden snede: (1 + sqrt(5))/2*/
         --phi: 1.618034;
@@ -315,10 +329,13 @@
         }
 
         button {
-
-            rotate: 45deg;
             --_grootte: var(--afstand-4);
             --_kleur: light-dark(var(--kleur-palet-4-donker), var(--kleur-palet-4-lichtst));
+
+            --icoon-rand: var(--_kleur);
+            --icoon-vulling: transparent;
+            border: none;
+
             position: absolute;
             width: var(--_grootte);
             height: var(--_grootte);
@@ -330,10 +347,8 @@
 
             background-color: transparent;
 
-            border: var(--afstand-1) solid var(--_kleur);
-
             article.favoriet>& {
-                background-color: var(--_kleur);
+                --icoon-vulling: var(--_kleur);
             }
 
             outline: var(--afstand-0) solid transparent;
@@ -344,7 +359,7 @@
             }
 
             @media(prefers-reduced-motion: no-preference) {
-                transition: background-color 0.5s, outline-color 0.5s;
+                transition: --icoon-vulling 0.5s, outline-color 0.5s;
             }
         }
     }
