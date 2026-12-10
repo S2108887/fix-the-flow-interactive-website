@@ -31,6 +31,47 @@ main {
     }
 }
 
+.favoriet-melding {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: auto;
+
+    background-color: light-dark(var(--kleur-palet-3-lichtst), var(--kleur-palet-3-donker));
+    color: var(--tekst-kleur);
+
+    border: var(--afstand-0) solid light-dark(var(--kleur-palet-3-neutraal), var(--kleur-palet-3-licht));
+
+    form {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-evenly;
+        gap: var(--afstand-1);
+    }
+
+    .hart-met-teller {
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 1fr;
+        justify-items: center;
+
+        gap: var(--afstand-0);
+
+        .favorieten-teller {
+            grid-column: 1 / span 1;
+            grid-row: 2 / span 1;
+        }
+    }
+
+    svg {
+        --_kleur: light-dark(var(--kleur-palet-4-donker), var(--kleur-palet-4-lichtst));
+        --icoon-rand: var(--_kleur);
+        --icoon-vulling: transparent;
+    }
+
+}
+
 nav.hoofdnavigatie {
     grid-column: nav / span 1;
     grid-row: nav / span 1;

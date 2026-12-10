@@ -15,6 +15,25 @@
 
 <body>
 
+    <dialog class="favoriet-melding" open>
+        <form>
+            <p>
+                <span>Toegevoegd aan </span>
+                <span hidden>Verwijderd uit </span>
+                <a href="favorieten.html">Favorieten</a>
+            </p>
+            <div class="hart-met-teller">
+                <svg viewBox="0 0 64 64" width="var(--afstand-4)" height="var(--afstand-4)">
+                    <use href="assets/iconen.svg#hart" />
+                </svg>
+                <div class="favorieten-teller">10</div>
+                <div class="favorieten-teller">9</div>
+            </div>
+
+            <button class="standaardknop" type="button">Melding sluiten</button>
+        </form>
+    </dialog>
+
     <main>
         <h1>Sierlint 1</h1>
 
@@ -22,12 +41,6 @@
 
         <section class="plantensectie">
             <h2 class="sectie-titel">Planten</h2>
-
-            <!-- <div class="link-naar-favorieten" hidden>
-                <a href="favorieten.html">Favorieten</a>
-                <div>bla</div>
-                <div>0</div>
-            </div> -->
 
             <article class="plantenkaart" data-plant-id="1">
                 <h3 class="kleinste-kop">Echte Lavendel</h3>

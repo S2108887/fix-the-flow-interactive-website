@@ -168,6 +168,8 @@
 
         --knop-achtergrond-kleur: light-dark(var(--kleur-palet-2-donker), var(--kleur-palet-1-lichtst));
         --knop-tekst-kleur: light-dark(var(--kleur-palet-2-lichtst), var(--kleur-palet-1-donker));
+
+        --z-index-dialoog: 10;
     }
 
     /*Kleurvoorbeeld*/
@@ -275,6 +277,10 @@
         }
     }
 
+    dialog {
+        z-index: var(--z-index-dialoog);
+    }
+
     /*Formulierelementen*/
 
     form {
@@ -295,7 +301,8 @@
             transition: outline-color 0.5s;
         }
 
-        &:hover, &:focus {
+        &:hover,
+        &:focus {
             outline-color: var(--focus-rand-kleur);
         }
 
