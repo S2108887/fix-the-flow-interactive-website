@@ -339,6 +339,11 @@
             grid-template-columns: 1fr var(--afstand-4);
             text-align: right;
             gap: var(--afstand-1);
+
+            &>span {
+                grid-column: 1 / span 1;
+                grid-row: 1 / span 1;
+            }
         }
 
         button {
@@ -370,4 +375,40 @@
             }
         }
     }
+
+    .verschijn,
+    .verdwijn {
+        animation-duration: 0.5s;
+        animation-fill-mode: forwards;
+    }
+    
+    .verschijn {
+        animation-name: --fade-in;
+    }
+
+    .verdwijn {
+        animation-name: --fade-out;
+    }
+
+    @keyframes --fade-in {
+        0% {
+            opacity: 0;
+        }
+
+        100% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes --fade-out {
+        0% {
+            opacity: 1;
+        }
+
+        100% {
+            opacity: 0;
+        }
+    }
+
+
 }
