@@ -164,6 +164,10 @@
 
         --achtergrond-kleur: light-dark(var(--kleur-palet-1-lichtst), var(--kleur-palet-2-donker));
         --tekst-kleur: light-dark(var(--kleur-palet-2-donker), var(--kleur-palet-1-lichtst));
+        --focus-rand-kleur: light-dark(var(--kleur-palet-3-donker), var(--kleur-palet-3-lichtst));
+
+        --knop-achtergrond-kleur: light-dark(var(--kleur-palet-2-donker), var(--kleur-palet-1-lichtst));
+        --knop-tekst-kleur: light-dark(var(--kleur-palet-2-lichtst), var(--kleur-palet-1-donker));
     }
 
     /*Kleurvoorbeeld*/
@@ -232,6 +236,8 @@
         background-color: var(--achtergrond-kleur);
     }
 
+    /*Typografie*/
+
     h1,
     h2,
     h3,
@@ -268,6 +274,37 @@
             }
         }
     }
+
+    /*Formulierelementen*/
+
+    form {
+        padding: var(--afstand-2);
+    }
+
+    button.standaardknop {
+        border: none;
+        outline: var(--afstand-0) solid transparent;
+
+        font-family: var(--font-cherry);
+        background-color: var(--knop-achtergrond-kleur);
+        color: var(--knop-tekst-kleur);
+        border-radius: var(--afstand-2);
+        padding: var(--afstand-2);
+
+        @media (prefers-reduced-motion: no-preference) {
+            transition: outline-color 0.5s;
+        }
+
+        &:hover, &:focus {
+            outline-color: var(--focus-rand-kleur);
+        }
+
+        &:active {
+            translate: 0 2px;
+        }
+    }
+
+
 
     .plantenkaart {
         width: var(--afstand-7);
@@ -318,7 +355,7 @@
 
             &:hover,
             &:focus {
-                border-color: light-dark(var(--kleur-palet-3-donker), var(--kleur-palet-3-lichtst));
+                border-color: var(--focus-rand-kleur);
             }
 
             @media(prefers-reduced-motion: no-preference) {
@@ -367,7 +404,7 @@
 
             &:hover,
             &:focus {
-                outline-color: light-dark(var(--kleur-palet-3-donker), var(--kleur-palet-3-lichtst));
+                outline-color: var(--focus-rand-kleur);
             }
 
             @media(prefers-reduced-motion: no-preference) {
