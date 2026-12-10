@@ -2,7 +2,65 @@ const STORAGE_FAVOURITE_PLANTS = "favorietePlanten"
 const favouritePlants = loadFavouritePlants()
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-console.log(`reduce motion: ${prefersReducedMotion}`)
+
+//Een object met een show(index)-methode. Het aanroepen van deze methode
+//toont het element met de betreffende index en verbergt de andere elementen.
+//De constructor-parameter elements is een array met daarin de elementen waartussen gewisseld moet worden.
+//Ik vind het redelijk stom dat ik deze class-declaratie zo hoog in het bestand moet plaatsen.
+class SwitchSet {
+    #items
+    #swap
+    #index
+
+    constructor(elements) {
+        this.#items = elements
+        this.#index = 0
+
+        if (prefersReducedMotion) {
+            SwitchSet.#setupEndAnimationHandlers(elements)
+            this.#swap = this.#swapElementsWithoutAnimation
+        }
+        else {
+            this.#swap = this.#swapElementsWithAnimation
+        }
+    }
+
+    show(index) {
+        const currentIndex = this.#index
+        if (index === currentIndex) {
+            return
+        }
+
+        this.#index = index
+
+        const current = this.#items[currentIndex]
+        const next = this.#items[index]
+        this.#swap(current, next)
+    }
+
+    #swapElementsWithoutAnimation(current, next) {
+        current.toggleAttribute("hidden", true)
+        next.toggleAttribute("hidden", false)
+    }
+
+    #swapElementsWithAnimation(current, next) {
+        current.classList.remove("verschijn")
+        current.classList.add("verdwijn")
+
+        next.classList.add("verschijn")
+        next.classList.remove("verdwijn")
+        next.toggleAttribute("hidden", false)
+    }
+
+    static #setupEndAnimationHandlers(elements) {
+        for (const element of elements) {
+            element.addEventListener(
+                "animationend",
+                makeAnimationEndHandler("--fade-out", () => element.toggleAttribute("hidden", true)))
+        }
+
+    }
+}
 
 setupFavouriteButtons()
 
@@ -28,7 +86,7 @@ function setupFavouriteButtonForPlant(card) {
     const labelAdd = card.querySelector("label > span:nth-of-type(1)")
     const labelRemove = card.querySelector("label > span:nth-of-type(2)")
 
-    const labelSwitchSet = makeSwitchSet([labelAdd, labelRemove])
+    const labelSwitchSet = new SwitchSet([labelAdd, labelRemove])
 
     const button = card.querySelector("button")
 
@@ -42,35 +100,6 @@ function setupFavouriteButtonForPlant(card) {
         () => toggleFavouritePlant(plantId, card, labelSwitchSet))
 }
 
-//Maak een object met een show(index)-methode. Het aanroepen van deze methode
-//toont het element met de betreffende index en verbergt de andere elementen.
-//De parameter elements is een array met daarin de elementen waartussen gewisseld moet worden.
-function makeSwitchSet(elements) {
-
-    const showFunction = setupSwitchSetShowFunction(elements)
-
-    return {
-        index: 0,
-        show: showFunction,
-        items: elements
-    }
-
-}
-
-function setupSwitchSetShowFunction(elements) {
-    if (prefersReducedMotion) {
-        return showElementWithoutAnimation
-    }
-
-    for (const element of elements) {
-        element.addEventListener(
-            "animationend",
-            makeAnimationEndHandler("--fade-out", () => element.toggleAttribute("hidden", true)))
-    }
-
-    return showElementWithAnimation
-}
-
 function makeAnimationEndHandler(animationName, secondHandler) {
     //Als de animatie-naam gelijk is aan animationName, voer dan secondHandler uit.
     return function (event) {
@@ -79,40 +108,6 @@ function makeAnimationEndHandler(animationName, secondHandler) {
         }
     }
 
-}
-
-function showElementWithAnimation(index) {
-    const currentIndex = this.index
-    if (index === currentIndex) {
-        return
-    }
-
-    const current = this.items[currentIndex]
-    current.classList.remove("verschijn")
-    current.classList.add("verdwijn")
-
-    const next = this.items[index]
-    
-    next.classList.add("verschijn")
-    next.classList.remove("verdwijn")
-    next.toggleAttribute("hidden", false)
-
-    this.index = index
-
-}
-
-function showElementWithoutAnimation(index) {
-    const currentIndex = this.index
-    if (index === currentIndex) {
-        return
-    }
-
-    const current = this.items[currentIndex]
-    current.toggleAttribute("hidden", true)
-
-    const next = this.items[index]
-    next.toggleAttribute("hidden", false)
-    this.index = index
 }
 
 function toggleFavouritePlant(plantId, card, labelSwitchSet) {
