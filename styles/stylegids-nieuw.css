@@ -250,6 +250,12 @@
 
     }
 
+    p>a {
+        color: light-dark(var(--kleur-palet-3-donker), var(--kleur-palet-3-lichtst));
+        text-decoration-thickness: var(--afstand-0);
+        text-underline-offset: var(--afstand-0);
+    }
+
     .grote-titel {
         font-size: var(--tekst-grootte-grootst);
         margin-bottom: var(--afstand-3);
@@ -425,7 +431,7 @@
         animation-duration: 0.5s;
         animation-fill-mode: forwards;
     }
-    
+
     .verschijn {
         animation-name: --fade-in;
     }
