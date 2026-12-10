@@ -328,26 +328,33 @@
             outline: none;
         }
 
+        label {
+            --_kleur: light-dark(var(--kleur-palet-4-donker), var(--kleur-palet-4-lichtst));
+            color: var(--_kleur);
+            position: absolute;
+            right: calc(-0.5*var(--afstand-4));
+            top: calc(-0.5*var(--afstand-4));
+            cursor: pointer;
+            display: grid;
+            grid-template-columns: 1fr var(--afstand-4);
+            text-align: right;
+            gap: var(--afstand-1);
+        }
+
         button {
             --_grootte: var(--afstand-4);
-            --_kleur: light-dark(var(--kleur-palet-4-donker), var(--kleur-palet-4-lichtst));
 
             --icoon-rand: var(--_kleur);
             --icoon-vulling: transparent;
             border: none;
 
-            position: absolute;
             width: var(--_grootte);
             height: var(--_grootte);
-            overflow: clip;
             color: transparent;
-
-            right: calc(-0.5*var(--_grootte));
-            top: calc(-0.5*var(--_grootte));
 
             background-color: transparent;
 
-            article.favoriet>& {
+            article.favoriet & {
                 --icoon-vulling: var(--_kleur);
             }
 

@@ -28,11 +28,11 @@ function setupFavouriteButtonForPlant(card) {
         card.classList.add("favoriet")
     }
 
-    button.addEventListener("click", () => toggleFavouritePlant(plantId, button))
+    button.addEventListener("click", () => toggleFavouritePlant(plantId, card))
 }
 
-function toggleFavouritePlant(plantId, button) {
-    if (button.parentElement.classList.toggle("favoriet")) {
+function toggleFavouritePlant(plantId, card) {
+    if (card.classList.toggle("favoriet")) {
         //De plant wordt een favoriet.
 
         storeFavouritePlant(plantId)
