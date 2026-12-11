@@ -336,7 +336,7 @@
         h3 {
             grid-row: tekst / span 1;
             grid-column: tekst / span 1;
-            align-self: center;
+            align-self: flex-end;
             justify-self: center;
         }
 
@@ -379,11 +379,12 @@
         }
 
         label {
+            padding: var(--afstand-0);
             --_kleur: light-dark(var(--kleur-palet-4-donker), var(--kleur-palet-4-lichtst));
             color: var(--_kleur);
-            position: absolute;
-            right: calc(-0.5*var(--afstand-4));
-            top: calc(-0.5*var(--afstand-4));
+
+            grid-column: 1 / span 1;
+            grid-row: 1 / span 1;
             cursor: pointer;
             display: grid;
             grid-template-columns: 1fr var(--afstand-4);
