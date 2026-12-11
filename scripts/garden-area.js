@@ -11,6 +11,7 @@ class FavoriteDialog {
     #removedTekst
     #counter
     #closeButton
+    #hart
 
     //Deze wil ik gebruiken wanneer ik animaties ga toevoegen aan het dialoogvenster, maar zover ben ik nog niet.
     //#messages = []
@@ -24,16 +25,20 @@ class FavoriteDialog {
         this.#closeButton = dialogElement.querySelector("button")
 
         this.#closeButton.addEventListener("click", () => this.hide())
+
+        this.#hart = dialogElement.querySelector("svg")
     }
 
     show(isAdded, count) {
         if (isAdded) {
             this.#addedTekst.hidden = false
             this.#removedTekst.hidden = true
+            this.#hart.classList.add("gevuld")
         }
         else {
             this.#addedTekst.hidden = true
             this.#removedTekst.hidden = false
+            this.#hart.classList.remove("gevuld")
         }
 
         this.#counter.textContent = "" + count

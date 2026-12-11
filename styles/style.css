@@ -68,6 +68,10 @@ main {
         --_kleur: light-dark(var(--kleur-palet-4-donker), var(--kleur-palet-4-lichtst));
         --icoon-rand: var(--_kleur);
         --icoon-vulling: transparent;
+
+        &.gevuld {
+            --icoon-vulling: var(--_kleur);
+        }
     }
 
 }
