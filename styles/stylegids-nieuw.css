@@ -390,6 +390,7 @@
         }
 
         label {
+            line-height: 1.2;
             padding: var(--afstand-0);
             --_kleur: light-dark(var(--kleur-palet-4-donker), var(--kleur-palet-4-lichtst));
             color: var(--_kleur);
