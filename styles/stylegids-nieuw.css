@@ -124,6 +124,8 @@
         --afstand-9: calc(var(--afstand-2)*var(--phi7));
         --afstand-0: calc(var(--afstand-2)/var(--phi2));
 
+        --underline-dikte: calc(var(--afstand-2)/var(--phi3));
+
         /*Kleuren*/
         --lichtheid-lichtst: 90%;
         --lichtheid-licht: 70%;
@@ -250,9 +252,18 @@
 
     }
 
+    p, label, legend {
+        line-height: 1.4;
+
+        @media(prefers-color-scheme: dark) {
+            line-height: 1.6;
+            font-weight: 350;
+        }
+    }
+
     p>a {
         color: light-dark(var(--kleur-palet-3-donker), var(--kleur-palet-3-lichtst));
-        text-decoration-thickness: var(--afstand-0);
+        text-decoration-thickness: var(--underline-dikte);
         text-underline-offset: var(--afstand-0);
     }
 
