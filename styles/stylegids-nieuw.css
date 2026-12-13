@@ -252,7 +252,9 @@
 
     }
 
-    p, label, legend {
+    p,
+    label,
+    legend {
         line-height: 1.4;
 
         @media(prefers-color-scheme: dark) {
@@ -327,6 +329,90 @@
             translate: 0 2px;
         }
     }
+
+    /*Radiobloem*/
+
+    @property --bloem-steel-lengte {
+        syntax: "<length>";
+        inherits: true;
+        initial-value: 0;
+    }
+
+    @property --bloem-alpha {
+        syntax: "<percentage>";
+        inherits: true;
+        initial-value: 0%;
+    }
+
+    input[type="radio"] {
+        --_bloem-stip-kleur: light-dark(var(--kleur-palet-3-lichtst), var(--kleur-palet-3-donker));
+        --_bloem-bladloos-kleur: var(--tekst-kleur);
+        --_bloem-steel-kleur: light-dark(var(--kleur-palet-2-neutraal), var(--kleur-palet-1-licht));
+        --_bloem-blad-kleur: light-dark(var(--kleur-palet-3-neutraal), var(--kleur-palet-3-licht));
+        --_bloem-bladloos-breedte: var(--afstand-1);
+        --_bloem-breedte: var(--afstand-3);
+        --_bloem-stip-breedte: var(--afstand-0);
+
+        --_bladloos-straal: calc(var(--_bloem-bladloos-breedte)/2);
+
+        border-radius: var(--afstand-1);
+        appearance: none;
+        width: var(--_bloem-breedte);
+        height: var(--afstand-5);
+        margin: 0;
+        display: grid;
+        align-items: end;
+
+        outline: var(--afstand-0) solid transparent;
+
+        label:hover>&,
+        &:focus {
+            outline-color: var(--tekst-kleur);
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            transition: --bloem-alpha 0.3s,
+                --bloem-steel-lengte 0.3s,
+                outline-color 0.3s;
+        }
+
+        &:checked {
+            --bloem-steel-lengte: var(--afstand-4);
+            --bloem-alpha: 100%;
+        }
+
+        background-image: linear-gradient(0deg,
+            var(--_bloem-steel-kleur) 0 var(--bloem-steel-lengte),
+            transparent var(--bloem-steel-lengte) 100%);
+        background-size: var(--afstand-0) 100%;
+        background-repeat: no-repeat;
+        background-position-x: center;
+
+        /*Dit wordt de kop van de bloem.*/
+        &::after {
+            content: "";
+            width: var(--_bloem-breedte);
+            height: var(--_bloem-breedte);
+            translate: 0 calc(var(--_bloem-breedte)/2 - var(--_bladloos-straal) - var(--bloem-steel-lengte));
+            /* background-color: red; */
+
+            background-image:
+                radial-gradient(color-mix(var(--_bloem-stip-kleur) var(--bloem-alpha)) 0 calc(var(--afstand-0)/2),
+                    transparent calc(var(--afstand-0)/2 + 0.5px)),
+
+                radial-gradient(var(--_bloem-bladloos-kleur) 0 var(--_bladloos-straal),
+                    transparent calc(var(--_bladloos-straal) + 0.5px)),
+
+                repeating-conic-gradient(from calc(-0.5 * 3/4 * 1turn / 7),
+                    color-mix(var(--_bloem-blad-kleur) var(--bloem-alpha), transparent) 0deg calc(3/4 * 1turn / 7),
+                    transparent calc(3/4 * 1turn / 7) calc(1turn / 7));
+
+            display: block;
+            border-radius: 50%;
+        }
+    }
+
+    /*Einde van formulierelementen*/
 
 
 
