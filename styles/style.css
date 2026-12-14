@@ -50,6 +50,20 @@ main {
         gap: var(--afstand-1);
     }
 
+    p > span:nth-child(1) {
+        dialog:not(.toegevoegd) & {
+            display: none;
+        }
+
+    }
+
+    p > span:nth-child(2) {
+        dialog.toegevoegd & {
+            display: none;
+        }
+
+    }
+
     .hart-met-teller {
         display: grid;
         grid-template-columns: 1fr;
@@ -69,7 +83,7 @@ main {
         --icoon-rand: var(--_kleur);
         --icoon-vulling: transparent;
 
-        &.gevuld {
+        dialog.toegevoegd & {
             --icoon-vulling: var(--_kleur);
         }
     }
