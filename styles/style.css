@@ -37,6 +37,17 @@ main {
     right: 0;
     left: auto;
 
+    opacity: 1;
+
+    @starting-style {
+        opacity: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        transition: 1s opacity;
+    }
+    
+
     background-color: light-dark(var(--kleur-palet-3-lichtst), var(--kleur-palet-3-donker));
     color: var(--tekst-kleur);
 
@@ -50,14 +61,14 @@ main {
         gap: var(--afstand-1);
     }
 
-    p > span:nth-child(1) {
+    p>span:nth-child(1) {
         dialog:not(.toegevoegd) & {
             display: none;
         }
 
     }
 
-    p > span:nth-child(2) {
+    p>span:nth-child(2) {
         dialog.toegevoegd & {
             display: none;
         }
@@ -88,6 +99,22 @@ main {
         }
     }
 
+}
+
+@keyframes --dialoogVerdwijnen {
+    0% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+.dialoogVerdwijnen {
+    animation-name: --dialoogVerdwijnen;
+    animation-duration: 0.5s;
+    animation-fill-mode: forwards;
 }
 
 nav.hoofdnavigatie {

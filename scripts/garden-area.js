@@ -3,9 +3,7 @@ import { SwitchSet } from "./SwitchSet.js"
 const STORAGE_FAVOURITE_PLANTS = "favorietePlanten"
 const favouritePlants = loadFavouritePlants()
 
-//Zet dit later weer aan:
-// const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-const prefersReducedMotion = true
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
 const favoriteDialogControl = makeFavoriteDialogControl()
 
@@ -94,22 +92,15 @@ show(isAdded, count) laat de melding verschijnen.
 hide() laat de melding verdwijnen.
 */
 function makeFavoriteDialogControl() {
-
-    const statusGone = 0 //De melding is helemaal weg.
-    const statusAppearing = 1 //De melding komt in beeld.
-    const statusDone = 2 //De melding is helemaal verschenen.
-    const statusDisappearing = 3 //De melding is aan het verdwijnen.
-
     const dialog = document.querySelector("dialog.favoriet-melding")
     const counter = dialog.querySelector(".favorieten-teller")
     const closeButton = dialog.querySelector("button")
 
+    console.log("reduced motion " + prefersReducedMotion)
     const hide = prefersReducedMotion ? hideWithoutAnimation : hideWithAnimation
     const show = prefersReducedMotion ? showWithoutAnimation : showWithAnimation
 
     const result = {
-        status: statusGone,
-        
         dialog,
         counter,
 
@@ -118,13 +109,24 @@ function makeFavoriteDialogControl() {
     }
 
     closeButton.addEventListener("click", () => result.hide())
+    dialog.addEventListener("cancel", (event) => {
+        event.preventDefault()
+        result.hide()
+    })
+
+    if (!prefersReducedMotion) {
+        dialog.addEventListener("animationend", (event) => {
+            if(event.animationName === '--dialoogVerdwijnen') {
+                result.dialog.classList.remove("dialoogVerdwijnen")
+                result.dialog.close()
+            }
+        })
+
+    }
 
     return result;
 
-    
-
     function showWithoutAnimation(isAdded, count) {
-        console.log("Toon dialoog zonder animatie.")
         this.dialog.classList.toggle("toegevoegd", isAdded)
 
         this.counter.textContent = "" + count
@@ -132,17 +134,21 @@ function makeFavoriteDialogControl() {
         this.dialog.show()
     }
 
-    function showWithAnimation() {
+    function showWithAnimation(isAdded, count) {
+        this.dialog.classList.toggle("toegevoegd", isAdded)
+        this.counter.textContent = "" + count
 
+        this.dialog.classList.remove("dialoogVerdwijnen")
+        this.dialog.show()
     }
 
     function hideWithoutAnimation() {
+        console.log("Hide without animation")
         this.dialog.close()
-
     }
 
     function hideWithAnimation() {
-
+        this.dialog.classList.add("dialoogVerdwijnen")
 
     }
 
