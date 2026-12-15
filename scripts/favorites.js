@@ -4,8 +4,6 @@ een centrale plaats kunnen verplaatsen.
 const STORAGE_FAVOURITE_PLANTS = "favorietePlanten"
 let favoritePlants = loadFavouritePlants()
 
-console.log(`favorite plants: ${JSON.stringify(favoritePlants)}`)
-
 for (const card of document.querySelectorAll(".plantenkaart")) {
     const plantId = card.dataset.plantId
     if(favoritePlants[plantId]) {
@@ -27,7 +25,6 @@ function loadFavouritePlants() {
 
 function removeFavoritePlant(card) {
     const plantId = card.dataset.plantId
-    console.log(`Removing ${plantId}`)
     unstoreFavouritePlant(plantId)
     card.hidden = true
 }
