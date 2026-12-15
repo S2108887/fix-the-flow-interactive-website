@@ -304,7 +304,8 @@
             }
         }
 
-        li:hover, li:has(a:focus) {
+        li:hover,
+        li:has(a:focus) {
             outline-color: light-dark(var(--kleur-palet-3-donker), var(--kleur-palet-3-lichtst));
         }
 
@@ -507,6 +508,7 @@
             text-align: right;
             gap: var(--afstand-1);
 
+            border-radius: var(--afstand-1);
             outline: var(--afstand-0) solid transparent;
 
             @media(prefers-reduced-motion: no-preference) {
