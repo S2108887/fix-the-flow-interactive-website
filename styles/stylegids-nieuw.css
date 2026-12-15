@@ -294,6 +294,23 @@
                 filter: invert() contrast(80%);
             }
         }
+
+        li {
+            outline: var(--afstand-0) solid transparent;
+            border-radius: var(--afstand-0);
+
+            @media (prefers-reduced-motion: no-preference) {
+                transition: outline-color 0.5s;
+            }
+        }
+
+        li:hover, li:has(a:focus) {
+            outline-color: light-dark(var(--kleur-palet-3-donker), var(--kleur-palet-3-lichtst));
+        }
+
+        a {
+            outline: none;
+        }
     }
 
     dialog {
