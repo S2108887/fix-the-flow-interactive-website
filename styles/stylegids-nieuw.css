@@ -439,6 +439,10 @@
         height: var(--afstand-8);
 
         display: grid;
+        &[hidden] {
+            display: none;
+        }
+        
         position: relative;
 
         grid-template-rows: [tekst] var(--afstand-6) [plaatje] var(--afstand-7);
