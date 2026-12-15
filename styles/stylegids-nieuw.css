@@ -480,6 +480,7 @@
             padding: var(--afstand-0);
             --_kleur: light-dark(var(--kleur-palet-4-donker), var(--kleur-palet-4-lichtst));
             color: var(--_kleur);
+            align-self: start;
 
             grid-column: 1 / span 1;
             grid-row: 1 / span 1;
@@ -488,6 +489,17 @@
             grid-template-columns: 1fr var(--afstand-4);
             text-align: right;
             gap: var(--afstand-1);
+
+            outline: var(--afstand-0) solid transparent;
+
+            @media(prefers-reduced-motion: no-preference) {
+                transition: outline-color 0.5s;
+            }
+
+            &:hover,
+            &:has(button:focus) {
+                outline-color: var(--focus-rand-kleur);
+            }
 
             &>span {
                 grid-column: 1 / span 1;
@@ -512,15 +524,10 @@
                 --icoon-vulling: var(--_kleur);
             }
 
-            outline: var(--afstand-0) solid transparent;
-
-            &:hover,
-            &:focus {
-                outline-color: var(--focus-rand-kleur);
-            }
+            outline: none;
 
             @media(prefers-reduced-motion: no-preference) {
-                transition: --icoon-vulling 0.5s, outline-color 0.5s;
+                transition: --icoon-vulling 0.5s;
             }
         }
     }
