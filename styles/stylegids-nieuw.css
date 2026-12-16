@@ -252,6 +252,10 @@
 
     }
 
+    p {
+        max-width: 30em;
+    }
+
     p,
     label,
     legend {
