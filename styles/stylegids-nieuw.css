@@ -267,6 +267,18 @@
         color: light-dark(var(--kleur-palet-3-donker), var(--kleur-palet-3-lichtst));
         text-decoration-thickness: var(--underline-dikte);
         text-underline-offset: var(--afstand-0);
+
+        outline: var(--afstand-0) solid transparent;
+        outline-offset: var(--afstand-0);
+
+        @media(prefers-reduced-motion: no-preference) {
+            transition: outline-color 0.5s;
+        }
+
+        &:focus,
+        &:hover {
+            outline-color: currentColor;
+        }
     }
 
     .grote-titel {
@@ -439,10 +451,11 @@
         height: var(--afstand-8);
 
         display: grid;
+
         &[hidden] {
             display: none;
         }
-        
+
         position: relative;
 
         grid-template-rows: [tekst] var(--afstand-6) [plaatje] var(--afstand-7);
