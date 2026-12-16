@@ -39,6 +39,10 @@ main {
 
     opacity: 1;
 
+    a {
+        margin-left: var(--afstand-2);
+    }
+
     @starting-style {
         opacity: 0;
     }
