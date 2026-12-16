@@ -281,6 +281,10 @@
         }
     }
 
+    p:has(+p) {
+        margin-bottom: var(--afstand-2);
+    }
+
     .grote-titel {
         font-size: var(--tekst-grootte-grootst);
         margin-bottom: var(--afstand-3);
