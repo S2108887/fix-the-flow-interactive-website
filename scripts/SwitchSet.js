@@ -11,10 +11,10 @@ export class SwitchSet {
         this.#index = 0
 
         if (prefersReducedMotion) {
-            SwitchSet.#setupEndAnimationHandlers(elements)
             this.#swap = this.#swapElementsWithoutAnimation
         }
         else {
+            SwitchSet.#setupEndAnimationHandlers(elements)
             this.#swap = this.#swapElementsWithAnimation
         }
     }
