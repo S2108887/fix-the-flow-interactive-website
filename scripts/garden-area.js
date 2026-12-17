@@ -96,7 +96,6 @@ function makeFavoriteDialogControl() {
     const counter = dialog.querySelector(".favorieten-teller")
     const closeButton = dialog.querySelector("button")
 
-    console.log("reduced motion " + prefersReducedMotion)
     const hide = prefersReducedMotion ? hideWithoutAnimation : hideWithAnimation
     const show = prefersReducedMotion ? showWithoutAnimation : showWithAnimation
 
@@ -143,7 +142,6 @@ function makeFavoriteDialogControl() {
     }
 
     function hideWithoutAnimation() {
-        console.log("Hide without animation")
         this.dialog.close()
     }
 
